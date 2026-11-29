@@ -1,0 +1,15 @@
+{
+  "name": "digital-builds",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Our School Apps: a showcase of apps built by our staff.",
+  "scripts": {
+    "start": "serve . --no-clipboard -l tcp://0.0.0.0:${PORT:-3000}"
+  },
+  "dependencies": {
+    "serve": "14.2.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

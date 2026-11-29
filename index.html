@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our School Apps · Digital Builds</title>
+<meta name="description" content="Apps built by North East Flexible Learning Network staff to solve problems within our specific environment.">
+<meta property="og:title" content="Our School Apps">
+<meta property="og:description" content="Apps built by our staff to solve problems within our specific environment.">
+<meta property="og:image" content="shots/warm-up-spark-1.jpg">
+<style>html, body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap">
+<style>
+/* Layout: a printed staff magazine. Cover with masthead + contents, then one spread per app:
+   story column (problem, what we built, what it does, byline) beside a full-bleed colour plate whose
+   screenshot bleeds off the page edge. Spreads alternate sides. Single committed paper-white look. */
+:root {
+  --paper: #ffffff;
+  --ink: #141414;
+  --ink-2: #55565a;
+  --ink-3: #8c8d91;
+  --rule: #e3e3df;
+  --acc: #141414;            /* set per spread */
+  --f-head: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --f-body: "Archivo", Arial, system-ui, sans-serif;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 400 1.02rem/1.6 var(--f-body); font-variation-settings: "wdth" 100; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1320px; margin-inline: auto; padding-left: max(var(--gutter-l), 3vw); padding-right: max(var(--gutter-r), 3vw); }
+.label { font: 600 .72rem/1.2 var(--f-head); font-variation-settings: "wdth" 110; letter-spacing: .16em; text-transform: uppercase; }
+
+/* ── Running head ───────────────────── */
+.head { position: fixed; top: 0; left: 0; right: 0; z-index: 20; padding-top: env(safe-area-inset-top, 0px); background: rgba(255,255,255,.94); border-bottom: 1px solid var(--rule); transform: translateY(-101%); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.head.show { transform: none; }
+.head-in { height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.head b { font: 800 1rem/1 var(--f-head); font-variation-settings: "wdth" 75; letter-spacing: 0; word-spacing: .18em; text-transform: uppercase; }
+.head .now { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.head .now span { color: var(--acc); transition: color .4s; }
+.head .bar { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--acc); transform-origin: 0 50%; transform: scaleX(0); transition: background .4s; }
+.head button { all: unset; cursor: pointer; }
+
+/* ── Cover ──────────────────────────── */
+.cover { padding-top: calc(env(safe-area-inset-top, 0px) + 28px); padding-bottom: clamp(3rem, 8vw, 6rem); border-bottom: 1px solid var(--ink); }
+.masthead { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 14px; border-bottom: 3px solid var(--ink); }
+.masthead .title { font: 900 1.25rem/1 var(--f-head); font-variation-settings: "wdth" 70; text-transform: uppercase; letter-spacing: .01em; word-spacing: .18em; }
+.masthead .issue { color: var(--ink-2); }
+.cover-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(2rem, 5vw, 4rem); align-items: start; }
+.cover h1 { margin: 0; font: 900 clamp(4.4rem, 13vw, 12.5rem)/.82 var(--f-head); font-variation-settings: "wdth" 62; letter-spacing: -.02em; text-transform: uppercase; }
+.cover h1 .ln { display: block; overflow: hidden; }
+.cover h1 .ln span { display: inline-block; animation: rise 1.1s cubic-bezier(.16,.9,.2,1) both; animation-delay: calc(var(--i) * 110ms + 100ms); }
+.cover h1 em { font: italic 400 .62em/1 var(--f-serif); text-transform: none; letter-spacing: -.02em; }
+@keyframes rise { from { transform: translateY(102%); } }
+.standfirst { margin: 1.8rem 0 0; max-width: 30ch; font: 400 clamp(1.3rem, 2.2vw, 1.75rem)/1.3 var(--f-serif); color: var(--ink); text-wrap: pretty; }
+.contents { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.contents-h { margin-bottom: .8rem; }
+.contents li { border-bottom: 1px solid var(--rule); }
+.contents button { all: unset; cursor: pointer; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) 72px; gap: 1rem; align-items: center; padding: .7rem 0; }
+.contents .n { font: 800 1.5rem/1 var(--f-head); font-variation-settings: "wdth" 62; color: var(--c); }
+.contents .t { min-width: 0; }
+.contents .t b { display: block; font: 700 1.12rem/1.15 var(--f-head); font-variation-settings: "wdth" 85; }
+.contents .t span { display: block; margin-top: .15rem; font-size: .84rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.contents .th { width: 72px; aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--c) 18%, #fff); }
+.contents .th img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.contents button:hover .th img { transform: scale(1.12); }
+.contents button:hover b { color: var(--c); }
+.contents button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ── Spreads ────────────────────────── */
+.spread { --e: 1; --p: 0; --dir: 1; position: relative; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-bottom: 1px solid var(--rule); }
+.spread.flip { --dir: -1; }
+.spread.flip .copy { order: 2; }
+.copy { min-width: 0; align-self: center; padding-block: clamp(4rem, 11vh, 7rem); padding-left: max(var(--gutter-l), 4vw); padding-right: clamp(2rem, 4vw, 4.5rem); }
+.spread.flip .copy { padding-left: clamp(2rem, 4vw, 4.5rem); padding-right: max(var(--gutter-r), 4vw); }
+.copy > * { max-width: 620px; }
+.kicker { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; color: var(--ink-2); }
+.kicker .dot { color: color-mix(in srgb, var(--acc) 85%, #000); }
+.ph { display: inline-block; border: 1px dashed var(--ink-3); border-radius: 999px; padding: .3rem .65rem; color: var(--ink-3); letter-spacing: .08em; }
+.copy h2 { margin: 0; font: 900 clamp(3.2rem, 7vw, 6.4rem)/.86 var(--f-head); font-variation-settings: "wdth" 62; text-transform: uppercase; letter-spacing: 0; word-spacing: .22em; text-wrap: balance; }
+.problem-h { margin-top: 2rem; color: color-mix(in srgb, var(--acc) 82%, #000); }
+.problem { margin: .5rem 0 0; font: 400 .98rem/1.6 var(--f-body); color: var(--ink-2); text-wrap: pretty; max-width: 52ch; }
+.two { margin-top: 2rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.5rem 2rem; padding-top: 1.2rem; border-top: 1px solid var(--ink); }
+.two h3 { margin: 0 0 .5rem; }
+.two p { margin: 0; color: var(--ink-2); font-size: .98rem; }
+.two ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
+.two li { position: relative; padding-left: 1.1rem; color: var(--ink-2); font-size: .95rem; line-height: 1.45; }
+.two li::before { content: ""; position: absolute; left: 0; top: .55em; width: .5rem; height: 2px; background: var(--acc); }
+.byline { margin-top: 1.8rem; display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; }
+.by { font-size: .9rem; color: var(--ink-2); }
+.by b { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.25rem; border-radius: 999px; background: var(--ink); color: #fff; font: 600 .92rem/1 var(--f-body); text-decoration: none; transition: transform .25s, background .25s; }
+.btn:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--acc) 55%, #000); }
+.btn svg { width: 14px; height: 14px; }
+.status { font-size: .85rem; color: var(--ink-2); display: inline-flex; align-items: center; gap: .4rem; }
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #17a364; }
+
+/* the plate: a colour matte with the screenshot centred in it */
+.plate { position: relative; margin: 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: clamp(2.5rem, 5vw, 5rem); background: color-mix(in srgb, var(--acc) 14%, #fff); clip-path: inset(0 0 0 calc((1 - var(--e)) * 60%)); }
+.spread.flip .plate { clip-path: inset(0 calc((1 - var(--e)) * 60%) 0 0); }
+.shot { position: relative; width: 100%; max-width: 780px; transform: translate3d(calc((1 - var(--e)) * 8vw * var(--dir)), calc(var(--p) * -36px), 0); will-change: transform; }
+.shot img, .shot .empty { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 10px; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 40px 80px -30px rgba(20,20,30,.35), 0 0 0 1px rgba(0,0,0,.06); }
+.shot .empty { display: grid; place-items: center; border: 2px dashed color-mix(in srgb, var(--acc) 50%, #fff); box-shadow: none; background: rgba(255,255,255,.6); color: var(--ink-3); }
+.shot img.slide { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; }
+.shot img.slide:first-child { position: relative; }
+.shot img.slide.on { opacity: 1; }
+.thumbs { display: flex; justify-content: center; gap: 14px; margin-top: 26px; width: 100%; max-width: 780px; }
+.thumbs button { all: unset; cursor: pointer; box-sizing: border-box; flex: 0 1 136px; min-width: 0; aspect-ratio: 4 / 3; border-radius: 9px; overflow: hidden; background: #fff; border: 3px solid #fff; opacity: .8; box-shadow: 0 8px 18px -8px rgba(20,20,30,.35), 0 0 0 1px rgba(0,0,0,.06); transition: opacity .3s, box-shadow .3s, transform .3s, border-color .3s; }
+.thumbs button img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.thumbs button:hover { opacity: 1; transform: translateY(-2px); }
+.thumbs button.on { opacity: 1; border-color: var(--acc); box-shadow: 0 12px 24px -8px rgba(20,20,30,.45); transform: translateY(-4px); }
+.thumbs button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.plate figcaption { width: 100%; max-width: 780px; margin-top: 1.1rem; font-size: .84rem; color: var(--ink-2); font-style: italic; font-family: var(--f-serif); }
+.spread.has-extra figcaption { margin-top: 18%; }
+
+/* ── Footer ─────────────────────────── */
+.closing { padding-block: 2.6rem calc(env(safe-area-inset-bottom, 0px) + 2.6rem); border-top: 1px solid var(--ink); }
+.foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.2rem 2rem; }
+.school { display: block; font: 800 1.15rem/1.2 var(--f-head); font-variation-settings: "wdth" 85; }
+.closing p { margin: .35rem 0 0; color: var(--ink-2); font-size: .95rem; }
+.foot-meta { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; font-size: .85rem; color: var(--ink-3); }
+.closing button { all: unset; cursor: pointer; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.closing button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); z-index: 30; transform: translate(-50%, 30px); opacity: 0; max-width: calc(100% - 32px); background: var(--ink); color: #fff; padding: .8rem 1.1rem; border-radius: 12px; font-size: .9rem; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; pointer-events: none; }
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+@media (max-width: 900px) {
+  .cover-grid { grid-template-columns: minmax(0, 1fr); }
+  .spread, .spread.flip { grid-template-columns: minmax(0, 1fr); }
+  .spread.flip .copy { order: 0; }
+  .plate { order: -1; padding: 2rem var(--gutter-r) 1.6rem var(--gutter-l); clip-path: none !important; }
+  .copy, .spread.flip .copy { padding: 2.4rem var(--gutter-r) 3.5rem var(--gutter-l); }
+  .two { grid-template-columns: minmax(0, 1fr); }
+  .head .now { font-size: .65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="head" id="head">
+  <div class="wrap head-in">
+    <button type="button" id="toTop"><b>Digital Builds</b></button>
+    <span class="label now" id="now"></span>
+  </div>
+  <i class="bar" id="bar"></i>
+</header>
+
+<main>
+  <section class="cover" id="top">
+    <div class="wrap">
+      <div class="masthead"><span class="title">Digital Builds</span></div>
+      <div class="cover-grid">
+        <div>
+          <h1 aria-label="Our School Apps">
+            <span class="ln"><span style="--i:0">Our</span></span>
+            <span class="ln"><span style="--i:1">School</span></span>
+            <span class="ln"><span style="--i:2">Apps</span></span>
+          </h1>
+          <p class="standfirst">All built to solve problems within our specific environment.</p>
+        </div>
+        <nav aria-label="Contents">
+          <p class="label contents-h">In this issue</p>
+          <ol class="contents" id="contents"></ol>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <div id="spreads"></div>
+
+  <footer class="closing" id="closing">
+    <div class="wrap foot-grid">
+      <div><b class="school">North East Flexible Learning Network</b><p>Campuses in Benalla, Seymour, Shepparton and Wodonga, north-east Victoria.</p></div>
+      <div class="foot-meta"><span>Digital Builds · Made by our staff · 2026</span><button type="button" id="backTop">Back to contents ↑</button></div>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* ─────────────────────────────────────────────────────────────
+   THE APPS. Edit this list to change the stories.
+   problem: the problem it solves (one or two sentences)
+   built: what the staff member built · does: what it does (short points)
+   by: who built it, e.g. "Sam Lee · English teacher, Benalla" ("" shows a reminder)
+   shot / shots: screenshot(s) at 4:3 · url: link to the app
+   ───────────────────────────────────────────────────────────── */
+const APPS = [
+  { name: "Warm-Up Spark", acc: "#f2a900", area: "Literacy & numeracy", shots: ["shots/warm-up-spark-1.jpg", "shots/warm-up-spark-2.jpg", "shots/warm-up-spark-3.jpg", "shots/warm-up-spark-4.jpg"], caption: "Today's warm-up, ready to launch with the timer running.",
+    problem: "The first five minutes of a lesson are easy to lose while everyone settles.",
+    built: "A bank of quick warm-ups that open full screen with a five-minute timer already running.",
+    does: ["236 warm-ups across literacy, numeracy, geography, history and brain teasers", "Play on screen, print, or join 20 live multiplayer games", "Filters for group size and set-up, plus favourites", "Works offline, except live rooms"],
+    by: "", url: "https://warm-up-games-production.up.railway.app/" },
+  { name: "Explainer Studio", acc: "#e2532d", area: "Video creation", shots: ["shots/explainer-studio-1.jpg", "shots/explainer-studio-2.jpg", "shots/explainer-studio-3.jpg", "shots/explainer-studio-4.jpg"], caption: "Staff sign in to create videos.",
+    problem: "A good explainer video takes hours to script, animate and voice.",
+    built: "A tool that turns a short written brief into a finished animated explainer video.",
+    does: ["Describe the topic, audience and key message", "Pick from six visual styles, or let the studio choose", "Australian narrator, music and burned-in captions", "Get a finished animated video, then ask for changes"],
+    by: "", url: "https://explainer-studio-production-bcd6b5e6.up.railway.app/" },
+  { name: "Level Up", acc: "#6fb51f", area: "Literacy · ages 14 to 17", shots: ["shots/level-up-1.jpg", "shots/level-up-2.jpg", "shots/level-up-3.jpg", "shots/level-up-4.jpg"], caption: "Lesson one: spot the four red flags in a scam text.",
+    problem: "Plenty of teenagers have switched off from school English, but they still need to read a payslip or spot a scam.",
+    built: "Self-paced literacy mini courses built on the texts young people actually meet.",
+    does: ["Real texts: scam messages, payslips, job ads and fine print", "Every text written at three reading levels, set quietly by the teacher", "Seven steps per skill, with badges and a printable A4 workbook", "A teacher view with a sign-off queue and class progress", "Mapped to VPC Literacy, VCE VM and the Victorian Curriculum"],
+    by: "", url: "https://www.levelupskills.com.au/" },
+  { name: "NEFLN Curriculum", acc: "#0f7cc4", area: "Curriculum planning", shots: ["shots/curriculum.jpg", "shots/curriculum-2.jpg", "shots/curriculum-3.jpg", "shots/curriculum-4.jpg"], caption: "The dashboard: four Year 5–9 planners and recent drafts.",
+    problem: "Curriculum planning lived in scattered documents, so it was hard to see which skills were actually covered.",
+    built: "One place to document the network's curriculum, from single learning encounters to whole planners.",
+    does: ["Term planners laid out week by week, with curriculum codes for Years 5, 7 and 9", "Learning encounters with an intention, success criteria and pathways for each level", "A shared library of 100 reusable encounters to duplicate and adapt", "Copy any encounter to the LMS or print it as a PDF", "A coverage view shows which Victorian Curriculum skills are covered"],
+    by: "", url: "https://nefln-curriculum-production.up.railway.app/" },
+  { name: "Policy Pilot", acc: "#2f4fb5", area: "School policy", shots: ["shots/policy-pilot-1.jpg", "shots/policy-pilot-2.jpg", "shots/policy-pilot-3.jpg", "shots/policy-pilot-4.jpg"], caption: "Every answer points to the exact policy section it came from.",
+    problem: "Policy questions come up every day, and the answers are buried in long documents.",
+    built: "A question box for the Department's Policy and Advisory Library and the school's own policies.",
+    does: ["Ask in plain English, across PAL, the school's own policies, or both", "Every claim linked to its source section and date", "A policy checklist flags documents that are missing, overdue or older than the latest PAL change", "PAL is checked weekly, and changes that affect your documents are highlighted", "A library of the school's 91 documents alongside 457 PAL topics"],
+    by: "", url: "https://www.policy-pilot.com.au/" },
+  { name: "Exam Analyzer", acc: "#5046e5", area: "VCE exam analysis", shots: ["shots/exam-analyzer-1.jpg", "shots/exam-analyzer-3.jpg", "shots/exam-analyzer-2.jpg"], caption: "What the paper assessed, the question grid, and the reteach slide generator.",
+    problem: "Exam reports are detailed, but turning them into a reteach plan for one class takes days.",
+    built: "An analysis tool that compares a class's results with the state, question by question.",
+    does: ["Shows what the paper assessed: areas of study and command terms", "A question grid flags where the class sat below the state", "Builds a reteach plan around priority topics", "Exports .pptx slides, Do Now activities and opportunities to respond"],
+    by: "", url: "" },
+  { name: "Proficient", acc: "#0f7a6c", area: "Early career teachers", shot: "shots/proficient.jpg", caption: "The next step always sits at the top.",
+    problem: "Graduate teachers juggle registration deadlines and teaching-day counts while they're still learning the job.",
+    built: "A tracker for the path from provisional to full VIT registration.",
+    does: ["Countdowns to every registration deadline", "Teaching days tallied across schools and CRT work", "Always shows the next step first"],
+    by: "", url: "" },
+  { name: "IEP Goal Builder", acc: "#b8343a", area: "Inclusion & wellbeing", shots: ["shots/iep-goal-builder-1.jpg", "shots/iep-goal-builder-2.jpg"],
+    problem: "Writing a quality Individual Education Plan takes hours, and goals can end up vague or hard to measure.",
+    built: "A guided chat that builds a full IEP in the DET template, with goals for literacy, numeracy and wellbeing.",
+    does: ["Starts from year level, pathway and each working level", "The chat asks for strengths, barriers and the student's own voice", "Goals mapped to Victorian Curriculum codes", "Pseudonyms only: real names, dates of birth and VSNs are blocked before sending", "Upload a part-completed IEP (.docx) to pick up a draft"],
+    by: "", url: "https://iep-bot.nickgissing.workers.dev/" },
+];
+
+/* ── Build ──────────────────────────── */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pad = n => String(n).padStart(2, "0");
+const $ = id => document.getElementById(id);
+const ARROW = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>`;
+const firstShot = a => a.shots ? a.shots[0] : a.shot;
+
+$("contents").innerHTML = APPS.map((a, i) => `<li><button type="button" data-i="${i}" style="--c:${a.acc}">
+  <span class="n">${pad(i + 1)}</span><span class="t"><b>${esc(a.name)}</b><span>${esc(a.area)}</span></span>
+  <span class="th">${firstShot(a) ? `<img src="${esc(firstShot(a))}" alt="" loading="lazy">` : ""}</span></button></li>`).join("");
+
+const spreads = APPS.map((a, i) => {
+  const s = document.createElement("article");
+  s.className = "spread" + (i % 2 ? " flip" : "") + (a.shots ? " has-extra" : "");
+  s.id = `app-${i + 1}`; s.style.setProperty("--acc", a.acc);
+  const main = firstShot(a);
+  const shot = main ? `<img${a.shots ? ' class="slide on"' : ""} src="${esc(main)}" alt="${esc(a.name)} screenshot" loading="lazy">` : `<div class="empty label">Screenshot to come</div>`;
+  const extras = a.shots ? a.shots.slice(1).map((src, k) => `<img class="slide" src="${esc(src)}" alt="${esc(a.name)} screenshot ${k + 2}" loading="lazy">`).join("") : "";
+  const thumbs = a.shots ? `<div class="thumbs" role="group" aria-label="${esc(a.name)} screens">${a.shots.map((src, k) => `<button type="button" class="${k ? "" : "on"}" aria-label="Show screen ${k + 1} of ${a.shots.length}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("")}</div>` : "";
+  const by = a.by ? `<span class="by">Built by <b>${esc(a.by)}</b></span>` : "";
+  const cta = a.url ? `<a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener">Open ${esc(a.name)} ${ARROW}</a>` : (a.placeholder ? "" : `<span class="status">In use with staff</span>`);
+  s.innerHTML = `
+      <div class="copy">
+        <h2>${esc(a.name)}</h2>
+        <p class="label problem-h">The problem</p>
+        <p class="problem">${esc(a.problem)}</p>
+        <div class="two">
+          <div><h3 class="label">What we built</h3><p>${esc(a.built)}</p></div>
+          <div><h3 class="label">What it does</h3><ul>${a.does.map(d => `<li>${esc(d)}</li>`).join("")}</ul></div>
+        </div>
+        <div class="byline">${by}${cta}</div>
+      </div>
+      <figure class="plate"><div class="shot">${shot}${extras}</div>${thumbs}</figure>`;
+  $("spreads").appendChild(s); return s;
+});
+
+/* screen switcher (apps with several screenshots) */
+document.querySelectorAll(".plate").forEach(pl => {
+  const slides = pl.querySelectorAll(".slide"), th = pl.querySelectorAll(".thumbs button");
+  if (!th.length) return;
+  let k = 0, paused = false;
+  const show = n => { k = n; slides.forEach((s, i) => s.classList.toggle("on", i === n)); th.forEach((b, i) => b.classList.toggle("on", i === n)); };
+  th.forEach((b, i) => b.addEventListener("click", () => { show(i); paused = true; }));
+  if (!reduce) setInterval(() => { if (!paused) show((k + 1) % slides.length); }, 4000);
+});
+
+/* ── Smooth scroll + motion ─────────── */
+let lenis = null;
+if (!reduce && window.Lenis) { try { lenis = new Lenis({ lerp: .085, wheelMultiplier: .9 }); } catch (e) { lenis = null; } }
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function goTo(el) { const y = el === "top" ? 0 : el.getBoundingClientRect().top + scrollY - 60; lenis ? lenis.scrollTo(y, { duration: 1.6, easing: ease }) : scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" }); }
+$("contents").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) goTo(spreads[+b.dataset.i]); });
+$("toTop").addEventListener("click", () => goTo("top"));
+$("backTop").addEventListener("click", () => goTo("top"));
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+let H = innerHeight, tops = [], coverEnd = 0;
+function measure() { H = innerHeight; tops = spreads.map(s => [s.offsetTop, s.offsetHeight]); coverEnd = $("top").offsetHeight; }
+measure(); addEventListener("resize", measure);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+new ResizeObserver(measure).observe(document.body);
+
+const head = $("head"), now = $("now"), bar = $("bar"), root = document.documentElement;
+let cur = -2, shown = null;
+function frame(t) {
+  if (lenis) lenis.raf(t);
+  const y = scrollY, mid = y + H / 2;
+  let active = -1;
+  spreads.forEach((s, i) => {
+    const [top, h] = tops[i];
+    if (mid >= top && mid < top + h) active = i;
+    if (reduce) return;
+    const p = clamp((mid - (top + h / 2)) / H, -1.5, 1.5);
+    if (Math.abs(p) >= 1.5) return;
+    const e = sstep(-1.25, -.25, p);
+    const ps = p.toFixed(3), es = e.toFixed(3);
+    if (s._p !== ps) { s._p = ps; s.style.setProperty("--p", ps); }
+    if (s._e !== es) { s._e = es; s.style.setProperty("--e", es); }
+  });
+  const show = y > coverEnd - 80;
+  if (show !== shown) { shown = show; head.classList.toggle("show", show); }
+  if (active !== cur) {
+    cur = active;
+    if (active >= 0) { now.innerHTML = `<span>${pad(active + 1)}</span> · ${esc(APPS[active].name)}`; root.style.setProperty("--acc", APPS[active].acc); }
+    else now.textContent = "";
+  }
+  const total = root.scrollHeight - H;
+  bar.style.transform = `scaleX(${total > 0 ? clamp(y / total, 0, 1).toFixed(4) : 0})`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+const toast = $("toast"); let tt;
+function say(m) { toast.textContent = m; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("show"), 2600); }
+</script>
+
+</body>
+</html>
