@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap">
 <style>
-/* Layout: a printed staff magazine. Cover with masthead + contents, then one spread per app:
-   story column (problem, what we built, what it does, byline) beside a full-bleed colour plate whose
-   screenshot bleeds off the page edge. Spreads alternate sides. Single committed paper-white look. */
+/* Layout: an opening screen (title + a grid of every app, kept above the fold), then one
+   half-and-half section per app: story column beside a colour panel holding its screenshots.
+   Sections alternate sides. Single committed paper-white look. */
 :root {
   --paper: #ffffff;
   --ink: #141414;
@@ -49,31 +49,29 @@ a { color: inherit; }
 .head .bar { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--acc); transform-origin: 0 50%; transform: scaleX(0); transition: background .4s; }
 .head button { all: unset; cursor: pointer; }
 
-/* ── Cover ──────────────────────────── */
-.cover { padding-top: calc(env(safe-area-inset-top, 0px) + 28px); padding-bottom: clamp(3rem, 8vw, 6rem); border-bottom: 1px solid var(--ink); }
-.masthead { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 14px; border-bottom: 3px solid var(--ink); }
-.masthead .title { font: 900 1.25rem/1 var(--f-head); font-variation-settings: "wdth" 70; text-transform: uppercase; letter-spacing: .01em; word-spacing: .18em; }
-.masthead .issue { color: var(--ink-2); }
-.cover-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(2rem, 5vw, 4rem); align-items: start; }
-.cover h1 { margin: 0; font: 900 clamp(4.4rem, 13vw, 12.5rem)/.82 var(--f-head); font-variation-settings: "wdth" 62; letter-spacing: -.02em; text-transform: uppercase; }
-.cover h1 .ln { display: block; overflow: hidden; }
-.cover h1 .ln span { display: inline-block; animation: rise 1.1s cubic-bezier(.16,.9,.2,1) both; animation-delay: calc(var(--i) * 110ms + 100ms); }
-.cover h1 em { font: italic 400 .62em/1 var(--f-serif); text-transform: none; letter-spacing: -.02em; }
-@keyframes rise { from { transform: translateY(102%); } }
-.standfirst { margin: 1.8rem 0 0; max-width: 30ch; font: 400 clamp(1.3rem, 2.2vw, 1.75rem)/1.3 var(--f-serif); color: var(--ink); text-wrap: pretty; }
-.contents { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-.contents-h { margin-bottom: .8rem; }
-.contents li { border-bottom: 1px solid var(--rule); }
-.contents button { all: unset; cursor: pointer; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) 72px; gap: 1rem; align-items: center; padding: .7rem 0; }
-.contents .n { font: 800 1.5rem/1 var(--f-head); font-variation-settings: "wdth" 62; color: var(--c); }
-.contents .t { min-width: 0; }
-.contents .t b { display: block; font: 700 1.12rem/1.15 var(--f-head); font-variation-settings: "wdth" 85; }
-.contents .t span { display: block; margin-top: .15rem; font-size: .84rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.contents .th { width: 72px; aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--c) 18%, #fff); }
-.contents .th img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-.contents button:hover .th img { transform: scale(1.12); }
-.contents button:hover b { color: var(--c); }
-.contents button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+/* ── Opening screen ─────────────────── */
+.cover { min-height: 100svh; display: flex; flex-direction: column; padding-top: calc(env(safe-area-inset-top, 0px) + 22px); padding-bottom: clamp(1.5rem, 4vh, 2.5rem); border-bottom: 1px solid var(--rule); }
+.cover > .wrap { width: 100%; flex: 1; display: flex; flex-direction: column; }
+.topbar { display: flex; align-items: center; gap: .6rem; font: 800 1rem/1 var(--f-head); font-variation-settings: "wdth" 80; text-transform: uppercase; word-spacing: .18em; }
+.topbar i { width: 10px; height: 10px; border-radius: 3px; background: var(--ink); }
+.intro { margin-top: clamp(1.5rem, 5vh, 3.5rem); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .8rem 2rem; }
+.cover h1 { margin: 0; font: 900 clamp(3rem, 7.4vw, 7rem)/.88 var(--f-head); font-variation-settings: "wdth" 62; letter-spacing: 0; word-spacing: .2em; text-transform: uppercase; }
+.cover h1 span { display: inline-block; animation: rise 1s cubic-bezier(.16,.9,.2,1) both; }
+@keyframes rise { from { transform: translateY(30%); opacity: 0; } }
+.standfirst { margin: 0; max-width: 34ch; font: 400 clamp(1.05rem, 1.5vw, 1.3rem)/1.4 var(--f-body); color: var(--ink-2); text-wrap: pretty; }
+.contents { list-style: none; margin: clamp(1.5rem, 4vh, 2.8rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.contents li { min-width: 0; }
+.contents button { all: unset; cursor: pointer; box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: .55rem; padding: 8px 8px 12px; border-radius: 14px; background: color-mix(in srgb, var(--c) 9%, #fff); transition: transform .3s cubic-bezier(.2,.8,.2,1), background .3s; }
+.contents button:hover { transform: translateY(-3px); background: color-mix(in srgb, var(--c) 17%, #fff); }
+.contents button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.contents .th { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+.contents .th img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.contents .t { padding-inline: 4px; min-width: 0; }
+.contents .t b { display: flex; align-items: baseline; gap: .4rem; font: 700 1rem/1.15 var(--f-head); font-variation-settings: "wdth" 85; }
+.contents .n { font: 800 .8rem/1 var(--f-head); color: color-mix(in srgb, var(--c) 85%, #000); }
+.contents .t span.a { display: block; margin-top: .2rem; font-size: .8rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1100px) { .contents { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .contents { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .cover { min-height: 0; } }
 
 /* ── Spreads ────────────────────────── */
 .spread { --e: 1; --p: 0; --dir: 1; position: relative; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-bottom: 1px solid var(--rule); }
@@ -134,7 +132,6 @@ a { color: inherit; }
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
 @media (max-width: 900px) {
-  .cover-grid { grid-template-columns: minmax(0, 1fr); }
   .spread, .spread.flip { grid-template-columns: minmax(0, 1fr); }
   .spread.flip .copy { order: 0; }
   .plate { order: -1; padding: 2rem var(--gutter-r) 1.6rem var(--gutter-l); clip-path: none !important; }
@@ -159,21 +156,14 @@ a { color: inherit; }
 <main>
   <section class="cover" id="top">
     <div class="wrap">
-      <div class="masthead"><span class="title">Digital Builds</span></div>
-      <div class="cover-grid">
-        <div>
-          <h1 aria-label="Our School Apps">
-            <span class="ln"><span style="--i:0">Our</span></span>
-            <span class="ln"><span style="--i:1">School</span></span>
-            <span class="ln"><span style="--i:2">Apps</span></span>
-          </h1>
-          <p class="standfirst">All built to solve problems within our specific environment.</p>
-        </div>
-        <nav aria-label="Contents">
-          <p class="label contents-h">In this issue</p>
-          <ol class="contents" id="contents"></ol>
-        </nav>
+      <div class="topbar"><i></i>Digital Builds</div>
+      <div class="intro">
+        <h1><span>Our School Apps</span></h1>
+        <p class="standfirst">All built to solve problems within our specific environment.</p>
       </div>
+      <nav aria-label="All apps">
+        <ol class="contents" id="contents"></ol>
+      </nav>
     </div>
   </section>
 
@@ -182,7 +172,7 @@ a { color: inherit; }
   <footer class="closing" id="closing">
     <div class="wrap foot-grid">
       <div><b class="school">North East Flexible Learning Network</b><p>Campuses in Benalla, Seymour, Shepparton and Wodonga, north-east Victoria.</p></div>
-      <div class="foot-meta"><span>Digital Builds · Made by our staff · 2026</span><button type="button" id="backTop">Back to contents ↑</button></div>
+      <div class="foot-meta"><span>Digital Builds · Made by our staff · 2026</span><button type="button" id="backTop">Back to top ↑</button></div>
     </div>
   </footer>
 </main>
@@ -270,8 +260,8 @@ const ARROW = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
 const firstShot = a => a.shots ? a.shots[0] : a.shot;
 
 $("contents").innerHTML = APPS.map((a, i) => `<li><button type="button" data-i="${i}" style="--c:${a.acc}">
-  <span class="n">${pad(i + 1)}</span><span class="t"><b>${esc(a.name)}</b><span>${esc(a.area)}</span></span>
-  <span class="th">${firstShot(a) ? `<img src="${esc(firstShot(a))}" alt="" loading="lazy">` : ""}</span></button></li>`).join("");
+  <span class="th">${firstShot(a) ? `<img src="${esc(firstShot(a))}" alt="" loading="lazy">` : ""}</span>
+  <span class="t"><b><span class="n">${pad(i + 1)}</span>${esc(a.name)}</b><span class="a">${esc(a.area)}</span></span></button></li>`).join("");
 
 const spreads = APPS.map((a, i) => {
   const s = document.createElement("article");
