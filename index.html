@@ -59,22 +59,20 @@ a { color: inherit; }
 .cover h1 span { display: inline-block; animation: rise 1s cubic-bezier(.16,.9,.2,1) both; }
 @keyframes rise { from { transform: translateY(30%); opacity: 0; } }
 .standfirst { margin: 0; max-width: 34ch; font: 400 clamp(1.05rem, 1.5vw, 1.3rem)/1.4 var(--f-body); color: var(--ink-2); text-wrap: pretty; }
-.groups { margin-top: clamp(2rem, 6vh, 4rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); }
-.group { min-width: 0; }
-.group h2 { margin: 0; padding-bottom: .8rem; border-bottom: 2px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; font: 800 .8rem/1.2 var(--f-body); letter-spacing: .14em; text-transform: uppercase; }
-.group h2 span { color: var(--ink-3); letter-spacing: 0; font-weight: 600; }
-.group p { margin: .7rem 0 .4rem; font-size: .9rem; color: var(--ink-2); }
-.group ul { list-style: none; margin: 0; padding: 0; }
-.group li { border-bottom: 1px solid var(--rule); }
-.group button { all: unset; cursor: pointer; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: .8rem; align-items: center; padding: .75rem .25rem; transition: background .25s, padding .25s; border-radius: 6px; }
-.group button i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
-.group button b { display: block; font: 700 1.08rem/1.2 var(--f-head); font-variation-settings: "wdth" 90; }
-.group button small { display: block; margin-top: .1rem; font-size: .82rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.group button svg { width: 16px; height: 16px; color: var(--ink-3); transition: transform .25s, color .25s; }
-.group button:hover { background: color-mix(in srgb, var(--c) 9%, #fff); padding-inline: .6rem; }
-.group button:hover svg { transform: translateX(3px); color: var(--c); }
-.group button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-@media (max-width: 900px) { .groups { grid-template-columns: minmax(0, 1fr); } .cover { min-height: 0; } }
+.contents { list-style: none; margin: clamp(1.8rem, 5vh, 3.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: clamp(1.5rem, 3.5vw, 3rem); border-top: 1px solid var(--ink); }
+.contents li { min-width: 0; border-bottom: 1px solid var(--rule); }
+.contents button { all: unset; cursor: pointer; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) 72px; gap: 1rem; align-items: center; padding: .7rem 0; }
+.contents .n { font: 800 1.5rem/1 var(--f-head); font-variation-settings: "wdth" 62; color: var(--c); }
+.contents .t { min-width: 0; }
+.contents .t b { display: block; font: 700 1.12rem/1.15 var(--f-head); font-variation-settings: "wdth" 85; }
+.contents .t span { display: block; margin-top: .15rem; font-size: .84rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.contents .th { width: 72px; aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--c) 18%, #fff); }
+.contents .th img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.contents button:hover .th img { transform: scale(1.12); }
+.contents button:hover b { color: var(--c); }
+.contents button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 1100px) { .contents { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); } }
+@media (max-width: 700px) { .contents { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; } .cover { min-height: 0; } }
 
 /* ── Spreads ────────────────────────── */
 .spread { --e: 1; --p: 0; --dir: 1; position: relative; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-bottom: 1px solid var(--rule); }
@@ -164,7 +162,7 @@ a { color: inherit; }
         <h1><span>Our School Apps</span></h1>
         <p class="standfirst">All built to solve problems within our specific environment.</p>
       </div>
-      <nav class="groups" id="groups" aria-label="All apps"></nav>
+      <nav aria-label="All apps"><ol class="contents" id="contents"></ol></nav>
     </div>
   </section>
 
@@ -260,16 +258,9 @@ const $ = id => document.getElementById(id);
 const ARROW = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>`;
 const firstShot = a => a.shots ? a.shots[0] : a.shot;
 
-const GROUPS = [
-  { title: "Teaching & learning", blurb: "For planning, teaching and reviewing lessons.", apps: ["Warm-Up Spark", "Explainer Studio", "NEFLN Curriculum", "Exam Analyzer", "Slide Signal"] },
-  { title: "Supporting students", blurb: "For students directly, and for planning their support.", apps: ["Level Up", "IEP Goal Builder", "Scholarship Finder"] },
-  { title: "Staff & school", blurb: "For policy, registration, funding and professional learning.", apps: ["Policy Pilot", "Proficient", "FundPath", "TeacherPD Finder"] },
-];
-const CHEV = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>`;
-$("groups").innerHTML = GROUPS.map(g => {
-  const items = g.apps.map(n => APPS.findIndex(a => a.name === n)).filter(i => i >= 0);
-  return `<section class="group"><h2>${esc(g.title)} <span>${items.length}</span></h2><p>${esc(g.blurb)}</p><ul>${items.map(i => `<li><button type="button" data-i="${i}" style="--c:${APPS[i].acc}"><i></i><span><b>${esc(APPS[i].name)}</b><small>${esc(APPS[i].area)}</small></span>${CHEV}</button></li>`).join("")}</ul></section>`;
-}).join("");
+$("contents").innerHTML = APPS.map((a, i) => `<li><button type="button" data-i="${i}" style="--c:${a.acc}">
+  <span class="n">${pad(i + 1)}</span><span class="t"><b>${esc(a.name)}</b><span>${esc(a.area)}</span></span>
+  <span class="th">${firstShot(a) ? `<img src="${esc(firstShot(a))}" alt="" loading="lazy">` : ""}</span></button></li>`).join("");
 
 const spreads = APPS.map((a, i) => {
   const s = document.createElement("article");
@@ -311,7 +302,7 @@ let lenis = null;
 if (!reduce && window.Lenis) { try { lenis = new Lenis({ lerp: .085, wheelMultiplier: .9 }); } catch (e) { lenis = null; } }
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 function goTo(el) { const y = el === "top" ? 0 : el.getBoundingClientRect().top + scrollY - 60; lenis ? lenis.scrollTo(y, { duration: 1.6, easing: ease }) : scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" }); }
-$("groups").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) goTo(spreads[+b.dataset.i]); });
+$("contents").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) goTo(spreads[+b.dataset.i]); });
 $("toTop").addEventListener("click", () => goTo("top"));
 $("backTop").addEventListener("click", () => goTo("top"));
 
