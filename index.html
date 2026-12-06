@@ -54,11 +54,21 @@ a { color: inherit; }
 .cover > .wrap { width: 100%; flex: 1; display: flex; flex-direction: column; }
 .topbar { display: flex; align-items: center; gap: .6rem; font: 800 1rem/1 var(--f-head); font-variation-settings: "wdth" 80; text-transform: uppercase; word-spacing: .18em; }
 .topbar i { width: 10px; height: 10px; border-radius: 3px; background: var(--ink); }
+.topbar .meta { margin-left: auto; font: 500 .85rem/1 var(--f-body); text-transform: none; word-spacing: normal; color: var(--ink-2); }
+.cover-main { margin-block: auto; padding-block: clamp(1rem, 3vh, 2rem); }
+.cover .intro { margin-top: 0; }
+.cue { all: unset; cursor: pointer; align-self: center; display: flex; flex-direction: column; align-items: center; gap: .7rem; margin-top: clamp(1.5rem, 4vh, 3rem); font: 600 .74rem/1 var(--f-head); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); transition: color .25s, opacity .4s; }
+.cue:hover { color: var(--ink); }
+.cue:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
+.cue .mouse { width: 24px; height: 38px; border-radius: 13px; box-shadow: inset 0 0 0 2px currentColor; position: relative; }
+.cue .mouse::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: currentColor; animation: wheel 1.8s ease-in-out infinite; }
+@keyframes wheel { 0% { transform: none; opacity: 1; } 60% { transform: translateY(12px); opacity: 0; } 61% { transform: none; opacity: 0; } 100% { opacity: 1; } }
+.cue.gone { opacity: 0; pointer-events: none; }
 .intro { margin-top: clamp(1.5rem, 5vh, 3.5rem); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .8rem 2rem; }
 .cover h1 { margin: 0; font: 900 clamp(3rem, 7.4vw, 7rem)/.88 var(--f-head); font-variation-settings: "wdth" 62; letter-spacing: 0; word-spacing: .2em; text-transform: uppercase; }
 .cover h1 span { display: inline-block; animation: rise 1s cubic-bezier(.16,.9,.2,1) both; }
 @keyframes rise { from { transform: translateY(30%); opacity: 0; } }
-.standfirst { margin: 0; max-width: 34ch; font: 400 clamp(1.05rem, 1.5vw, 1.3rem)/1.4 var(--f-body); color: var(--ink-2); text-wrap: pretty; }
+.standfirst { margin: 0; max-width: 29ch; font: 400 clamp(1.05rem, 1.5vw, 1.3rem)/1.4 var(--f-body); color: var(--ink-2); text-wrap: pretty; }
 .contents { list-style: none; margin: clamp(1.8rem, 5vh, 3.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: clamp(1.5rem, 3.5vw, 3rem); border-top: 1px solid var(--ink); }
 .contents li { min-width: 0; border-bottom: 1px solid var(--rule); }
 .contents button { all: unset; cursor: pointer; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) 72px; gap: 1rem; align-items: center; padding: .7rem 0; }
@@ -157,12 +167,15 @@ a { color: inherit; }
 <main>
   <section class="cover" id="top">
     <div class="wrap">
-      <div class="topbar"><i></i>Digital Builds</div>
+      <div class="topbar"><i></i>Digital Builds<span class="meta" id="appCount"></span></div>
+      <div class="cover-main">
       <div class="intro">
         <h1><span>Our School Apps</span></h1>
         <p class="standfirst">All built to solve problems within our specific environment.</p>
       </div>
       <nav aria-label="All apps"><ol class="contents" id="contents"></ol></nav>
+      </div>
+      <button class="cue" type="button" id="cue"><span>Scroll to explore each app</span><span class="mouse" aria-hidden="true"></span></button>
     </div>
   </section>
 
@@ -303,6 +316,9 @@ if (!reduce && window.Lenis) { try { lenis = new Lenis({ lerp: .085, wheelMultip
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 function goTo(el) { const y = el === "top" ? 0 : el.getBoundingClientRect().top + scrollY - 60; lenis ? lenis.scrollTo(y, { duration: 1.6, easing: ease }) : scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" }); }
 $("contents").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) goTo(spreads[+b.dataset.i]); });
+$("appCount").textContent = `${APPS.length} apps · Made by our staff`;
+$("cue").addEventListener("click", () => goTo(spreads[0]));
+addEventListener("scroll", () => $("cue").classList.toggle("gone", scrollY > 60), { passive: true });
 $("toTop").addEventListener("click", () => goTo("top"));
 $("backTop").addEventListener("click", () => goTo("top"));
 
